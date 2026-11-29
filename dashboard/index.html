@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PREVISTA | Predictive Driver Safety Intelligence</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --bg:#111827;
+  --panel:#1b2638;
+  --panel2:#202d40;
+  --gold:#d6a85f;
+  --gold2:#e8c58b;
+  --white:#f4f0e8;
+  --muted:#a2a9b5;
+  --line:#354052;
+  --red:#d96b68;
+  --green:#83a58b;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+
+button {font:inherit}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:18px 6%;
+  background:#111827f2;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:3px;
+  cursor:pointer;
+}
+
+.logo span {color:var(--white)}
+
+nav {display:flex;gap:5px;flex-wrap:wrap}
+
+nav button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:10px 12px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+nav button:hover,nav button.active {
+  background:#2c3544;
+  color:var(--gold);
+}
+
+main {
+  max-width:1400px;
+  margin:auto;
+  padding:55px 6%;
+}
+
+.page {display:none;animation:enter .35s ease}
+.page.active {display:block}
+
+@keyframes enter {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.kicker {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:18px;
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(40px,6vw,72px);
+  line-height:1.1;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+h1 span {color:var(--gold)}
+h2 {font-family:'Playfair Display',serif;font-size:32px;margin-bottom:14px}
+h3 {font-size:17px;margin-bottom:10px}
+p {color:var(--muted);line-height:1.85}
+
+.hero {
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  align-items:center;
+  gap:45px;
+  min-height:490px;
+}
+
+.hero p {max-width:650px;margin-bottom:28px}
+
+.button {
+  display:inline-block;
+  border:1px solid var(--gold);
+  padding:13px 20px;
+  background:var(--gold);
+  color:#111827;
+  font-weight:800;
+  border-radius:5px;
+  cursor:pointer;
+  margin:5px 8px 5px 0;
+}
+
+.button.secondary {background:transparent;color:var(--gold)}
+.button:hover {background:var(--gold2);color:#111827}
+
+.visual {
+  background:linear-gradient(145deg,#263347,#182233);
+  border:1px solid #566174;
+  border-radius:12px;
+  padding:35px;
+  text-align:center;
+}
+
+.visual-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.gauge {
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  display:grid;
+  place-content:center;
+  margin:25px auto;
+  box-shadow:0 0 50px #d6a85f18;
+}
+
+.gauge strong {font-size:55px;color:var(--gold)}
+.gauge small {color:var(--muted);letter-spacing:2px}
+
+.section {margin:65px 0 20px}
+.section p {max-width:750px}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin:25px 0;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:25px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.card:hover {transform:translateY(-5px);border-color:var(--gold)}
+.icon {font-size:30px;margin-bottom:18px}
+.card p {font-size:13px}
+.card .link {color:var(--gold);font-size:12px;margin-top:20px}
+
+.wide-card {
+  background:linear-gradient(120deg,#202d40,#182233);
+  border:1px solid var(--line);
+  padding:32px;
+  border-radius:10px;
+  margin:30px 0;
+}
+
+.module-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:30px 0;
+}
+
+.module {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:10px;
+}
+
+.module label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin:17px 0 8px;
+}
+
+input[type=range] {width:100%;accent-color:var(--gold)}
+input[type=checkbox] {accent-color:var(--gold);margin-right:8px}
+
+select {
+  width:100%;
+  padding:12px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--white);
+  border-radius:5px;
+}
+
+.result {
+  background:#151f30;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:22px;
+  margin-top:20px;
+}
+
+.result strong {font-size:35px;color:var(--gold)}
+.result p {margin-top:8px;font-size:13px}
+
+.bar {
+  height:8px;
+  background:#344052;
+  border-radius:8px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.bar div {height:100%;background:var(--gold);transition:.3s}
+
+.pill {
+  display:inline-block;
+  color:var(--gold);
+  background:#3b3429;
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.alert {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  padding:18px;
+  border-radius:7px;
+  margin:12px 0;
+}
+
+.alert.high {border-left-color:var(--red)}
+.alert.low {border-left-color:var(--green)}
+
+/* LIVE KAFKA MONITOR */
+
+.live-panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:25px;
+  margin:35px 0;
+}
+
+.live-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.connection {
+  font-size:11px;
+  padding:8px 12px;
+  border-radius:20px;
+  background:#343b48;
+  color:var(--muted);
+}
+
+.connection.online {
+  background:#263b35;
+  color:var(--green);
+}
+
+.connection.offline {
+  background:#482d35;
+  color:var(--red);
+}
+
+.vehicle-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+
+.vehicle-card {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:18px;
+}
+
+.vehicle-card h3 {margin-bottom:12px}
+
+.vehicle-score {
+  font-size:35px;
+  font-weight:800;
+  margin:10px 0;
+}
+
+.live-empty {
+  padding:25px;
+  text-align:center;
+  border:1px dashed var(--line);
+  border-radius:8px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+.live-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:15px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+footer {
+  text-align:center;
+  padding:35px 5%;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+@media(max-width:850px) {
+  header {align-items:flex-start;flex-direction:column}
+  .hero,.grid,.module-grid {grid-template-columns:1fr}
+  main {padding:35px 5%}
+  nav button {padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" onclick="go('home')">PREVISTA<span>.</span></div>
+  <nav>
+    <button class="active" onclick="go('home',this)">Home</button>
+    <button onclick="go('about',this)">About</button>
+    <button onclick="go('driver',this)">Driver</button>
+    <button onclick="go('vehicle',this)">Vehicle</button>
+    <button onclick="go('road',this)">Road</button>
+    <button onclick="go('intelligence',this)">Intelligence</button>
+    <button onclick="go('alerts',this)">Alerts</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="hero">
+    <div>
+      <div class="kicker">PREDICTIVE MOBILITY INTELLIGENCE</div>
+      <h1>Safety is not a <span>coincidence.</span></h1>
+      <p>
+        PREVISTA combines driver behaviour, vehicle telemetry
+        and road conditions into one contextual safety intelligence
+        platform — helping identify rising risk before it escalates.
+      </p>
+      <button class="button" onclick="go('intelligence')">Explore the platform →</button>
+      <button class="button secondary" onclick="go('about')">Our approach</button>
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">PREVISTA RISK INDEX</div>
+      <div class="gauge">
+        <div>
+          <strong id="heroScore">--</strong><br>
+          <small>OUT OF 100</small>
+        </div>
+      </div>
+      <span class="pill" id="heroLevel">WAITING FOR DATA</span>
+      <p style="margin-top:17px;font-size:12px">
+        Live fleet average risk score
+      </p>
+    </div>
+  </div>
+
+  <!-- LIVE FLEET MONITOR -->
+
+  <div class="live-panel">
+
+    <div class="live-header">
+      <div>
+        <div class="kicker">REAL-TIME DATA STREAM</div>
+        <h2>Live fleet monitor</h2>
+        <p>Risk assessments received from Apache Kafka.</p>
+      </div>
+
+      <span id="connectionStatus" class="connection offline">
+        ● CONNECTING...
+      </span>
+    </div>
+
+    <div class="grid" style="margin-bottom:0">
+
+      <div class="card">
+        <p>VEHICLES MONITORED</p>
+        <h2 id="vehicleCount">0</h2>
+      </div>
+
+      <div class="card">
+        <p>HIGH RISK VEHICLES</p>
+        <h2 id="highCount">0</h2>
+      </div>
+
+      <div class="card">
+        <p>AVERAGE RISK SCORE</p>
+        <h2 id="averageScore">--</h2>
+      </div>
+
+    </div>
+
+    <div id="liveVehicles" class="vehicle-grid">
+      <div class="live-empty">
+        Waiting for Kafka assessments...
+      </div>
+    </div>
+
+    <div class="live-meta">
+      <span id="lastUpdated">Waiting for first update</span>
+      <span>Refresh interval: 3 seconds</span>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <div class="kicker">THREE DIMENSIONS. ONE PICTURE.</div>
+    <h2>Understand the whole situation.</h2>
+    <p>
+      Individual events tell only part of the story.
+      PREVISTA connects three dimensions to understand their combined context.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" onclick="go('driver')">
+      <div class="icon">◉</div>
+      <h3>Driver intelligence</h3>
+      <p>Drowsiness, phone usage, attention and distraction signals.</p>
+      <div class="link">EXPLORE MODULE →</div>
+    </div>
+
+    <div class="card" onclick="go('vehicle')">
+      <div class="icon">◇</div>
+      <h3>Vehicle intelligence</h3>
+      <p>Speed, acceleration, braking and telemetry patterns.</p>
+      <div class="link">EXPLORE MODULE →</div>
+    </div>
+
+    <div class="card" onclick="go('road')">
+      <div class="icon">⌖</div>
+      <h3>Road intelligence</h3>
+      <p>Pedestrians, traffic and surrounding road hazards.</p>
+      <div class="link">EXPLORE MODULE →</div>
+    </div>
+
+  </div>
+
+  <div class="wide-card">
+    <div class="kicker">THE PREVISTA DIFFERENCE</div>
+    <h2>Context changes everything.</h2>
+    <p>
+      A phone distraction in isolation is one signal.
+      Combine it with high speed, sudden braking and a pedestrian ahead,
+      and the context becomes significantly more concerning.
+      PREVISTA evaluates the combination.
+    </p>
+    <button class="button" onclick="go('intelligence')">
+      Explore risk intelligence
+    </button>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+  <div class="kicker">ABOUT PREVISTA</div>
+  <h1>Designed around <span>context.</span></h1>
+
+  <p>
+    PREVISTA — Predictive Driver Safety Intelligence — is a multi-source
+    mobility safety platform that combines behavioural, vehicle and
+    environmental signals into a unified assessment.
+  </p>
+
+  <div class="section">
+    <h2>Our architecture</h2>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">01</div>
+      <h3>Data acquisition</h3>
+      <p>Driver-facing camera, road-facing camera and vehicle telemetry.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">02</div>
+      <h3>Event streaming</h3>
+      <p>Apache Kafka streams events for continuous processing.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">03</div>
+      <h3>Risk assessment</h3>
+      <p>A risk engine combines contextual signals and produces assessments.</p>
+    </div>
+
+  </div>
+
+  <div class="wide-card">
+    <h2>Technology foundation</h2>
+    <p>
+      Python · Apache Kafka · Condense · OpenCV · Computer Vision ·
+      Machine Learning · Streamlit · Plotly · FastAPI
+    </p>
+  </div>
+
+  <div class="wide-card">
+    <h2>Our objective</h2>
+    <p>
+      To support more informed safety decisions by identifying combinations
+      of events that may indicate elevated driving risk.
+      The current scoring model is a prototype, not a validated
+      probability of a crash.
+    </p>
+  </div>
+
+</section>
+
+<!-- DRIVER -->
+
+<section class="page" id="driver">
+
+  <div class="kicker">INTELLIGENCE MODULE 01</div>
+  <h1>The human <span>factor.</span></h1>
+
+  <p>
+    Driver behaviour can change the safety profile of a journey.
+    Explore the signals that PREVISTA considers.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">◉</div>
+      <h3>Drowsiness</h3>
+      <p>Prolonged eye closure and potential fatigue indicators.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">▣</div>
+      <h3>Phone usage</h3>
+      <p>Potential distraction caused by mobile phone activity.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">◎</div>
+      <h3>Attention</h3>
+      <p>Head orientation and attention away from the road.</p>
+    </div>
+
+  </div>
+
+  <div class="module">
+    <h2>Driver risk simulator</h2>
+
+    <label><input type="checkbox" id="drowsy">Drowsiness detected</label>
+    <label><input type="checkbox" id="phone">Phone usage detected</label>
+    <label><input type="checkbox" id="distraction">Driver distraction detected</label>
+
+    <button class="button" onclick="driverRisk()">Assess driver signals</button>
+
+    <div class="result" id="driverResult">
+      Adjust the signals to run a demonstration.
+    </div>
+  </div>
+
+</section>
+
+<!-- VEHICLE -->
+
+<section class="page" id="vehicle">
+
+  <div class="kicker">INTELLIGENCE MODULE 02</div>
+  <h1>Vehicle <span>dynamics.</span></h1>
+
+  <p>Telemetry helps reveal how a vehicle is being operated.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">↗</div>
+      <h3>Speed</h3>
+      <p>Identify speed levels that may warrant attention.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⌁</div>
+      <h3>Acceleration</h3>
+      <p>Identify sudden acceleration patterns.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">◧</div>
+      <h3>Braking</h3>
+      <p>Monitor harsh braking events.</p>
+    </div>
+
+  </div>
+
+  <div class="module">
+    <h2>Vehicle telemetry simulator</h2>
+
+    <label>Speed: <b id="speedText">60 km/h</b></label>
+    <input id="speed" type="range" min="0" max="140" value="60"
+      oninput="speedText.textContent=this.value+' km/h'">
+
+    <label>Acceleration: <b id="accText">1 m/s²</b></label>
+    <input id="acc" type="range" min="0" max="6" step=".5" value="1"
+      oninput="accText.textContent=this.value+' m/s²'">
+
+    <label><input type="checkbox" id="braking">Harsh braking detected</label>
+
+    <button class="button" onclick="vehicleRisk()">Assess vehicle signals</button>
+
+    <div class="result" id="vehicleResult">
+      Adjust the telemetry to run a demonstration.
+    </div>
+  </div>
+
+</section>
+
+<!-- ROAD -->
+
+<section class="page" id="road">
+
+  <div class="kicker">INTELLIGENCE MODULE 03</div>
+  <h1>The world <span>around you.</span></h1>
+
+  <p>
+    Road intelligence considers surrounding road users
+    and environmental hazards.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">♙</div>
+      <h3>Pedestrians</h3>
+      <p>Identify pedestrians in the surrounding environment.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">◇</div>
+      <h3>Traffic</h3>
+      <p>Consider nearby vehicles and traffic conditions.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">△</div>
+      <h3>Hazards</h3>
+      <p>Account for detected road hazards.</p>
+    </div>
+
+  </div>
+
+  <div class="module">
+    <h2>Road event simulator</h2>
+
+    <label>Pedestrian ahead</label>
+    <select id="pedestrian">
+      <option value="0">Not detected</option>
+      <option value="1">Detected</option>
+    </select>
+
+    <label>Traffic condition</label>
+    <select id="traffic">
+      <option value="0">Clear</option>
+      <option value="10">Busy</option>
+      <option value="20">Heavy</option>
+    </select>
+
+    <label>Road hazard</label>
+    <select id="hazard">
+      <option value="0">Not detected</option>
+      <option value="25">Detected</option>
+    </select>
+
+    <button class="button" onclick="roadRisk()">Assess road signals</button>
+
+    <div class="result" id="roadResult">
+      Select conditions to run a demonstration.
+    </div>
+  </div>
+
+</section>
+
+<!-- INTELLIGENCE -->
+
+<section class="page" id="intelligence">
+
+  <div class="kicker">RISK INTELLIGENCE ENGINE</div>
+  <h1>One connected <span>assessment.</span></h1>
+
+  <p>
+    PREVISTA's core concept is to combine signals from multiple sources
+    rather than interpret every event in isolation.
+  </p>
+
+  <div class="module-grid">
+
+    <div class="module">
+      <div class="kicker">01 / DRIVER</div>
+      <h3>Behaviour signals</h3>
+      <p>Drowsiness, phone use and distraction.</p>
+    </div>
+
+    <div class="module">
+      <div class="kicker">02 / VEHICLE</div>
+      <h3>Telemetry signals</h3>
+      <p>Speed, acceleration and braking.</p>
+    </div>
+
+    <div class="module">
+      <div class="kicker">03 / ROAD</div>
+      <h3>Environment signals</h3>
+      <p>Pedestrians, traffic and hazards.</p>
+    </div>
+
+    <div class="module">
+      <div class="kicker">04 / ENGINE</div>
+      <h3>Contextual fusion</h3>
+      <p>Combine event signals into an explainable risk assessment.</p>
+    </div>
+
+  </div>
+
+  <div class="wide-card">
+    <div class="kicker">DEMONSTRATION</div>
+    <h2>Try a combined scenario</h2>
+
+    <label><input type="checkbox" id="comboDrowsy">Drowsiness (+35)</label>
+    <label><input type="checkbox" id="comboPhone">Phone usage (+25)</label>
+    <label><input type="checkbox" id="comboSpeed">High speed (+20)</label>
+    <label><input type="checkbox" id="comboPedestrian">Pedestrian detected (+15)</label>
+
+    <button class="button" onclick="combinedRisk()">Calculate combined risk</button>
+
+    <div class="result" id="combinedResult">
+      Choose the signals and calculate an illustrative score.
+    </div>
+  </div>
+
+</section>
+
+<!-- ALERTS -->
+
+<section class="page" id="alerts">
+
+  <div class="kicker">EVENT CENTRE</div>
+  <h1>Safety <span>alerts.</span></h1>
+
+  <p>
+    Live risk assessments received from the PREVISTA Kafka stream.
+  </p>
+
+  <div class="wide-card">
+    <div class="live-header">
+      <div>
+        <h2>Live event history</h2>
+        <p>Automatically updated from Kafka risk assessments.</p>
+      </div>
+
+      <span id="alertConnection" class="connection offline">
+        ● CONNECTING...
+      </span>
+    </div>
+
+    <div id="alertList">
+      <div class="live-empty">Waiting for live alerts...</div>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  PREVISTA · PREDICTIVE DRIVER SAFETY INTELLIGENCE
+  <br><br>
+  MIDNIGHT GOLD EDITION · PROTOTYPE DEMONSTRATION
+</footer>
+
+<script>
+
+// ---------------- NAVIGATION ----------------
+
+function go(id,button) {
+
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  if(button) {
+    button.classList.add('active');
+  } else {
+    const b = [...document.querySelectorAll('nav button')]
+      .find(x => x.textContent.trim().toLowerCase() === id);
+
+    if(b) b.classList.add('active');
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
+// ---------------- SIMULATOR HELPERS ----------------
+
+function result(id,score,reasons) {
+
+  score = Math.min(score,100);
+
+  const level = score >= 60 ? 'HIGH'
+    : score >= 30 ? 'MEDIUM' : 'LOW';
+
+  const color = level === 'HIGH' ? '#D96B68'
+    : level === 'MEDIUM' ? '#D6A85F' : '#83A58B';
+
+  document.getElementById(id).innerHTML = `
+    <span class="pill" style="color:${color}">${level} RISK</span>
+    <br>
+    <strong style="color:${color}">${score}/100</strong>
+    <div class="bar">
+      <div style="width:${score}%;background:${color}"></div>
+    </div>
+    <p>${reasons.length ? reasons.join(' · ') : 'No configured risk factors detected.'}</p>
+  `;
+
+  document.getElementById('heroScore').textContent = score;
+  document.getElementById('heroLevel').textContent = level + ' RISK';
+}
+
+
+function driverRisk() {
+
+  let score = 0, r = [];
+
+  if(document.getElementById('drowsy').checked) {
+    score += 35;
+    r.push('Drowsiness');
+  }
+
+  if(document.getElementById('phone').checked) {
+    score += 25;
+    r.push('Phone usage');
+  }
+
+  if(document.getElementById('distraction').checked) {
+    score += 15;
+    r.push('Distraction');
+  }
+
+  result('driverResult',score,r);
+}
+
+
+function vehicleRisk() {
+
+  let score = 0, r = [];
+
+  if(+document.getElementById('speed').value > 80) {
+    score += 20;
+    r.push('High speed');
+  }
+
+  if(+document.getElementById('acc').value > 3) {
+    score += 15;
+    r.push('Sudden acceleration');
+  }
+
+  if(document.getElementById('braking').checked) {
+    score += 20;
+    r.push('Harsh braking');
+  }
+
+  result('vehicleResult',score,r);
+}
+
+
+function roadRisk() {
+
+  let score = 0, r = [];
+
+  if(+document.getElementById('pedestrian').value) {
+    score += 15;
+    r.push('Pedestrian detected');
+  }
+
+  if(+document.getElementById('traffic').value) {
+    score += +document.getElementById('traffic').value;
+    r.push('Traffic conditions');
+  }
+
+  if(+document.getElementById('hazard').value) {
+    score += 25;
+    r.push('Road hazard');
+  }
+
+  result('roadResult',score,r);
+}
+
+
+function combinedRisk() {
+
+  let score = 0, r = [];
+
+  const factors = [
+    ['comboDrowsy',35,'Drowsiness'],
+    ['comboPhone',25,'Phone usage'],
+    ['comboSpeed',20,'High speed'],
+    ['comboPedestrian',15,'Pedestrian detected']
+  ];
+
+  factors.forEach(([id,value,name]) => {
+    if(document.getElementById(id).checked) {
+      score += value;
+      r.push(name);
+    }
+  });
+
+  result('combinedResult',score,r);
+}
+
+
+// ---------------- KAFKA LIVE CONNECTION ----------------
+
+const API_URL = window.location.origin;
+
+let previousHighVehicles = new Set();
+
+function escapeHTML(value) {
+
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+
+}
+
+
+function riskColor(level) {
+
+  if(level === 'HIGH') return '#D96B68';
+  if(level === 'MEDIUM') return '#D6A85F';
+  return '#83A58B';
+
+}
+
+
+function setConnection(online) {
+
+  const status = document.getElementById('connectionStatus');
+  const alertStatus = document.getElementById('alertConnection');
+
+  if(online) {
+
+    status.textContent = '● CONNECTED TO API';
+    status.className = 'connection online';
+
+    alertStatus.textContent = '● LIVE';
+    alertStatus.className = 'connection online';
+
+  } else {
+
+    status.textContent = '● DISCONNECTED';
+    status.className = 'connection offline';
+
+    alertStatus.textContent = '● OFFLINE';
+    alertStatus.className = 'connection offline';
+
+  }
+
+}
+
+
+async function updatePrevista() {
+
+  try {
+
+    const [healthResponse,riskResponse] = await Promise.all([
+
+      fetch(`${API_URL}/api/health`),
+      fetch(`${API_URL}/api/risks`)
+
+    ]);
+
+    if(!healthResponse.ok || !riskResponse.ok) {
+      throw new Error('API unavailable');
+    }
+
+    const health = await healthResponse.json();
+    const events = await riskResponse.json();
+
+    if(!Array.isArray(events)) {
+      throw new Error('Invalid risk data');
+    }
+
+    setConnection(true);
+
+    const validEvents = events.filter(event =>
+      event.vehicle_id &&
+      Number.isFinite(Number(event.risk_score))
+    );
+
+    const highEvents = validEvents.filter(
+      event => event.risk_level === 'HIGH'
+    );
+
+    const high = highEvents.length;
+
+    const average = validEvents.length
+      ? Math.round(
+          validEvents.reduce(
+            (sum,event) => sum + Number(event.risk_score),0
+          ) / validEvents.length
+        )
+      : 0;
+
+
+    // UPDATE FLEET METRICS
+
+    document.getElementById('vehicleCount').textContent =
+      health.vehicles ?? validEvents.length;
+
+    document.getElementById('highCount').textContent = high;
+
+    document.getElementById('averageScore').textContent =
+      validEvents.length ? average + '/100' : '--';
+
+
+    // UPDATE VEHICLE CARDS
+
+    const vehicleContainer =
+      document.getElementById('liveVehicles');
+
+    if(!validEvents.length) {
+
+      vehicleContainer.innerHTML = `
+        <div class="live-empty">
+          Connected to API. Waiting for Kafka risk assessments.
+        </div>
+      `;
+
+    } else {
+
+      vehicleContainer.innerHTML = validEvents.map(event => {
+
+        const level = ['HIGH','MEDIUM','LOW'].includes(event.risk_level)
+          ? event.risk_level : 'UNKNOWN';
+
+        const score = Math.max(
+          0,Math.min(100,Number(event.risk_score))
+        );
+
+        const reasons = Array.isArray(event.reasons)
+          ? event.reasons.map(escapeHTML).join(' · ')
+          : 'No contributing factors reported';
+
+        const color = riskColor(level);
+
+        return `
+          <div class="vehicle-card">
+
+            <h3>${escapeHTML(event.vehicle_id)}</h3>
+
+            <span class="pill" style="color:${color}">
+              ${level} RISK
+            </span>
+
+            <div class="vehicle-score" style="color:${color}">
+              ${score}/100
+            </div>
+
+            <div class="bar">
+              <div style="width:${score}%;background:${color}"></div>
+            </div>
+
+            <p>
+              ${reasons || 'No contributing factors reported'}
+            </p>
+
+          </div>
+        `;
+
+      }).join('');
+
+    }
+
+
+    // UPDATE HERO RISK INDEX
+
+    if(validEvents.length) {
+
+      document.getElementById('heroScore').textContent = average;
+
+      const heroLevel = average >= 60 ? 'HIGH'
+        : average >= 30 ? 'MEDIUM' : 'LOW';
+
+      document.getElementById('heroLevel').textContent =
+        heroLevel + ' RISK';
+
+    } else {
+
+      document.getElementById('heroScore').textContent = '--';
+      document.getElementById('heroLevel').textContent = 'WAITING FOR DATA';
+
+    }
+
+
+    // UPDATE LIVE ALERTS
+
+    const alertList = document.getElementById('alertList');
+
+    if(!validEvents.length) {
+
+      alertList.innerHTML = `
+        <div class="live-empty">
+          No live assessments received yet.
+        </div>
+      `;
+
+    } else {
+
+      alertList.innerHTML = [...validEvents].reverse().map(event => {
+
+        const level = ['HIGH','MEDIUM','LOW'].includes(event.risk_level)
+          ? event.risk_level : 'UNKNOWN';
+
+        const cssClass = level === 'HIGH' ? 'high'
+          : level === 'LOW' ? 'low' : '';
+
+        const reasons = Array.isArray(event.reasons)
+          ? event.reasons.map(escapeHTML).join(', ')
+          : 'No contributing factors reported';
+
+        return `
+          <div class="alert ${cssClass}">
+
+            <b>
+              ${level} RISK · ${escapeHTML(event.vehicle_id)}
+            </b>
+
+            <p>
+              ${reasons || 'No contributing factors reported'}
+            </p>
+
+            <p>
+              Risk score: ${Number(event.risk_score)}/100
+            </p>
+
+          </div>
+        `;
+
+      }).join('');
+
+    }
+
+
+    // UPDATE TIMESTAMP
+
+    document.getElementById('lastUpdated').textContent =
+      'Last updated: ' + new Date().toLocaleTimeString();
+
+
+    // TRACK NEW HIGH-RISK VEHICLES
+
+    const currentHighVehicles = new Set(
+      highEvents.map(event => event.vehicle_id)
+    );
+
+    currentHighVehicles.forEach(vehicleId => {
+
+      if(!previousHighVehicles.has(vehicleId)) {
+        console.warn('New HIGH RISK vehicle:',vehicleId);
+      }
+
+    });
+
+    previousHighVehicles = currentHighVehicles;
+
+  } catch(error) {
+
+    console.error('PREVISTA connection error:',error);
+    setConnection(false);
+
+  }
+
+}
+
+
+// INITIAL CONNECTION
+
+updatePrevista();
+
+// AUTOMATIC REFRESH EVERY 3 SECONDS
+
+setInterval(updatePrevista,3000);
+
+</script>
+
+</body>
+</html>
